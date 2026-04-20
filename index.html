@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Glass Audio Player</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="player">
+
+    <div class="top">
+      <h2>Audio.mp3</h2>
+    </div>
+
+    <div class="progress">
+      <span id="current">0:00</span>
+      <input id="seek" type="range" min="0" max="100" value="0" step="0.1">
+      <span id="duration">--:--</span>
+    </div>
+
+    <div class="controls">
+      <button onclick="skip(-10)">Prev</button>
+      <button onclick="togglePlay()">Play</button>
+      <button onclick="skip(10)">Next</button>
+
+      <div class="volume">
+        <button onclick="changeVolume(-0.1)">–</button>
+        <button onclick="toggleMute(this)">Mute</button>
+        <button onclick="changeVolume(0.1)">+</button>
+      </div>
+    </div>
+
+    <audio id="audio" src="audio.mp3"></audio>
+  </div>
+
+  <script src="audio.js"></script>
+</body>
+</html>
